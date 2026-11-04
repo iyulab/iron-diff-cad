@@ -489,8 +489,8 @@ mod tests {
 
     #[test]
     fn numeric_fields_get_a_delta_and_a_verdict_and_identity_is_never_compared() {
-        let before = json!({"common": {"id": 1, "source_handle": {"type": "RESOLVED", "data": "1"}, "layer": {"type": "RESOLVED", "data": "0"}}, "radius": 5.0, "center": {"x": 1.0, "y": 2.0, "z": 0.0}});
-        let after = json!({"common": {"id": 2, "source_handle": {"type": "RESOLVED", "data": "2"}, "layer": {"type": "RESOLVED", "data": "0"}}, "radius": 6.0, "center": {"x": 1.0, "y": 2.0000001, "z": 0.0}});
+        let before = json!({"common": {"id": "1", "source_handle": {"type": "RESOLVED", "data": "1"}, "layer": {"type": "RESOLVED", "data": "0"}}, "radius": 5.0, "center": {"x": 1.0, "y": 2.0, "z": 0.0}});
+        let after = json!({"common": {"id": "2", "source_handle": {"type": "RESOLVED", "data": "2"}, "layer": {"type": "RESOLVED", "data": "0"}}, "radius": 6.0, "center": {"x": 1.0, "y": 2.0000001, "z": 0.0}});
         let changes = compare(&before, &after, Tolerance::default());
         let paths: Vec<&str> = changes.iter().map(|c| c.path.as_str()).collect();
         assert_eq!(
@@ -548,7 +548,7 @@ mod tests {
 
     #[test]
     fn the_shape_is_everything_but_the_common_block_and_the_tag() {
-        let entity = json!({"type": "CIRCLE", "common": {"id": 1, "layer": "0"}, "radius": 5.0, "center": {"x": 1.0, "y": 2.0, "z": 0.0}});
+        let entity = json!({"type": "CIRCLE", "common": {"id": "1", "layer": "0"}, "radius": 5.0, "center": {"x": 1.0, "y": 2.0, "z": 0.0}});
         assert_eq!(
             shape(&entity),
             json!({"radius": 5.0, "center": {"x": 1.0, "y": 2.0, "z": 0.0}})
@@ -556,9 +556,9 @@ mod tests {
     }
 
     fn insert_with_attribute(id: u64, layer: &str) -> Value {
-        json!({"type": "INSERT", "common": {"id": id, "source_handle": {"type": "RESOLVED", "data": format!("{id:X}")}},
+        json!({"type": "INSERT", "common": {"id": id.to_string(), "source_handle": {"type": "RESOLVED", "data": format!("{id:X}")}},
                "block_name": "TITLE",
-               "attribs": [{"common": {"id": id + 1, "source_handle": {"type": "RESOLVED", "data": format!("{:X}", id + 1)}, "layer": layer},
+               "attribs": [{"common": {"id": (id + 1).to_string(), "source_handle": {"type": "RESOLVED", "data": format!("{:X}", id + 1)}, "layer": layer},
                             "tag": "PART", "value": "A-1"}]})
     }
 

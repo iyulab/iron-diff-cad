@@ -40,8 +40,12 @@ fn reissued(db: &CadDatabase) -> CadDatabase {
         match v {
             Value::Object(fields) => {
                 if let Some(Value::Object(common)) = fields.get_mut("common") {
-                    let id = common["id"].as_u64().expect("an id") + REISSUE;
-                    common["id"] = Value::from(id);
+                    let id: u64 = common["id"]
+                        .as_str()
+                        .and_then(|s| s.parse::<u64>().ok())
+                        .expect("an id")
+                        + REISSUE;
+                    common["id"] = Value::from(id.to_string());
                     common["source_handle"] =
                         serde_json::json!({"type": "RESOLVED", "data": format!("{id:X}")});
                 }

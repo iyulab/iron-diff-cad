@@ -27,8 +27,12 @@ fn reissue(v: &mut Value, by: u64) {
     match v {
         Value::Object(m) => {
             if m.contains_key("origin") {
-                if let Some(id) = m.get("id").and_then(Value::as_u64) {
-                    m.insert("id".into(), Value::from(id + by));
+                if let Some(id) = m
+                    .get("id")
+                    .and_then(Value::as_str)
+                    .and_then(|s| s.parse::<u64>().ok())
+                {
+                    m.insert("id".into(), Value::from((id + by).to_string()));
                 }
             }
             m.values_mut().for_each(|c| reissue(c, by));
@@ -40,7 +44,7 @@ fn reissue(v: &mut Value, by: u64) {
 
 fn retarget(list: &mut Value, name: &str) {
     for e in list.as_array_mut().unwrap() {
-        if e["common"]["id"] == TITLE_INSERT {
+        if e["common"]["id"].as_str() == Some(TITLE_INSERT.to_string().as_str()) {
             e["block_name"]["data"] = Value::from(name);
         }
     }
@@ -76,7 +80,7 @@ fn add_wrapper(db: &mut Value, outer: &str, inner: &str, id_shift: u64) {
         .as_array()
         .unwrap()
         .iter()
-        .find(|e| e["common"]["id"] == TITLE_INSERT)
+        .find(|e| e["common"]["id"].as_str() == Some(TITLE_INSERT.to_string().as_str()))
         .unwrap()
         .clone();
     reissue(&mut insert, id_shift);
@@ -211,7 +215,7 @@ fn the_comparison_is_deterministic() {
 /// which states `file`.
 fn with_image(handle: &str, file: &str) -> CadDatabase {
     let mut v = g1();
-    let image = json!({"type": "IMAGE", "common": {"id": 9000, "origin": "VECTOR",
+    let image = json!({"type": "IMAGE", "common": {"id": "9000", "origin": "VECTOR",
         "confidence": "HIGH", "source_handle": {"type": "RESOLVED", "data": "2328"},
         "layer": {"type": "RESOLVED", "data": "0"}, "color_index": 256,
         "true_color": null, "invisible": false, "linetype": {"type": "BY_LAYER"},

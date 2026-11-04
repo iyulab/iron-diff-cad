@@ -23,7 +23,7 @@ fn g1() -> CadDatabase {
 fn with_mtext(text: &str) -> CadDatabase {
     let mut db = g1();
     let mut common = serde_json::to_value(db.entities[0].common()).unwrap();
-    common["id"] = serde_json::json!(9000);
+    common["id"] = serde_json::json!("9000");
     let mtext: Entity = serde_json::from_value(serde_json::json!({
         "type": "MTEXT",
         "common": common,

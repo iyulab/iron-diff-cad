@@ -241,7 +241,7 @@ fn retyped_as_line(db: &CadDatabase, id: EntityId) -> CadDatabase {
     let mut hit = 0;
     let mut retype = |entities: &mut serde_json::Value| {
         for e in entities.as_array_mut().expect("an entity list") {
-            if e["common"]["id"].as_u64() == Some(id.value()) {
+            if e["common"]["id"].as_str() == Some(id.value().to_string().as_str()) {
                 *e = serde_json::json!({
                     "type": "LINE",
                     "common": e["common"].clone(),
