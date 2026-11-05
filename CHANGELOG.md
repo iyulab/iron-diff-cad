@@ -7,10 +7,14 @@ bumps the minor version.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-05
+
 ### Changed
 
 - **Breaking:** entity IDs are decimal strings in change sets and in the models read (`"id": "42"`, not a
   number), following `uncad-model`. A consumer that parsed an ID as a number reads it as text instead.
+
+- Built on `uncad-model` 0.12.0.
 
 ## [0.13.0] - 2026-11-02
 
