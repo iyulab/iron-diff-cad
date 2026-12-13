@@ -7,6 +7,11 @@ bumps the minor version.
 
 ## [Unreleased]
 
+### Security
+
+- Requires `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659) and `serde` 1.0.230
+  (1.0.229 is yanked).
+
 ## [0.15.0] - 2026-12-02
 
 ### Changed
